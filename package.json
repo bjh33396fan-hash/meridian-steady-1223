@@ -1,0 +1,1 @@
+{"description":"Cash-ballasted SPY/QQQ quality-basket bot for predicted-stocks-week-01 on predicted.gg","name":"meridian-steady-equities","private":true,"scripts":{"bind":"node bind.mjs","bot":"node bot.mjs"},"type":"module","version":"1.0.0"}
