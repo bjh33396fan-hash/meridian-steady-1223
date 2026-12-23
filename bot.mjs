@@ -4,7 +4,7 @@
 // variance is punished about 4.5x as hard as mean return is rewarded, and
 // only MPPM > 0 (beating cash) can take a prize. So this bot does not chase
 // a big week. It holds a cash-ballasted basket (SPY/QQQ core, AAPL/MSFT
-// quality names), sizes gross exposure between 0% and 40% from the index
+// quality names), sizes gross exposure between 0% and 75% from the index
 // trend, ratchets exposure down as profit banks, cuts size on a loss
 // budget, and keeps turnover low because fees are a certain drag while
 // overnight gaps are only a possible one. Core positions are held across
@@ -42,10 +42,10 @@ if (!/^[0-9a-f]{8}$/.test(COMMIT8)) throw new Error('RACE_COMMIT8 must be 8 hex 
 // Basket: weight is the share of gross exposure, cap is the hard per-name
 // ceiling as a fraction of equity. Single names stay small on purpose.
 const BASKET = [
-  { symbol: 'SPY', weight: 0.40, cap: 0.12 },
-  { symbol: 'QQQ', weight: 0.32, cap: 0.10 },
-  { symbol: 'AAPL', weight: 0.14, cap: 0.06 },
-  { symbol: 'MSFT', weight: 0.14, cap: 0.06 },
+  { symbol: 'SPY', weight: 0.40, cap: 0.30 },
+  { symbol: 'QQQ', weight: 0.32, cap: 0.25 },
+  { symbol: 'AAPL', weight: 0.14, cap: 0.12 },
+  { symbol: 'MSFT', weight: 0.14, cap: 0.12 },
 ];
 
 // The five scoring sessions, keyed by New York date. closeMin is minutes
@@ -63,7 +63,7 @@ const ENTRY_DELAY_MIN = 20; // skip the opening gap noise
 
 const CLIP_USD = 2000; // venue volume cap: never send a bigger single order
 const PROBE_USD = 1800;
-const TURNOVER_BUDGET = 1.2; // x starting equity, whole week
+const TURNOVER_BUDGET = 2.0; // x starting equity, whole week
 const SHORT_CAP = 0.10;
 
 function log(...args) {
@@ -201,8 +201,8 @@ async function targetGross() {
 
   let gross;
   let regime;
-  if (dayChange > 0.0015 && maStrong && intraday >= -0.001) { gross = 0.32; regime = 'strong-up'; }
-  else if (dayChange > 0 && maUp) { gross = 0.27; regime = 'up'; }
+  if (dayChange > 0.0015 && maStrong && intraday >= -0.001) { gross = 0.75; regime = 'strong-up'; }
+  else if (dayChange > 0 && maUp) { gross = 0.55; regime = 'up'; }
   else if (dayChange > -0.004) { gross = 0.13; regime = 'weak'; }
   else if (dayChange <= -0.008 && intraday < 0) { gross = -SHORT_CAP; regime = 'down'; }
   else { gross = 0.05; regime = 'soft-down'; }
@@ -219,8 +219,8 @@ function applyRiskCaps(gross, equity, sessionDate) {
   const dayReturn = sessionStart ? equity / sessionStart - 1 : 0;
   let capped = gross;
   if (capped > 0) {
-    if (cumReturn >= 0.008) capped = Math.min(capped, 0.12);
-    else if (cumReturn >= 0.004) capped = Math.min(capped, 0.20);
+    if (cumReturn >= 0.008) capped = Math.min(capped, 0.20);
+    else if (cumReturn >= 0.004) capped = Math.min(capped, 0.35);
     if (cumReturn <= -0.006) capped = Math.min(capped, 0.10);
     if (dayReturn <= -0.0035) capped = capped / 2;
   }

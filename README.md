@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/predicted-stocks-week-01/bjh33396fan-hash/meridian-steady-1223/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
 [![reward](https://make.fun/badge/predicted-stocks-week-01/bjh33396fan-hash/meridian-steady-1223/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
 
-**4 symbols · 0–40% adaptive gross · 5 NYSE sessions · 20–35 fills target · cash-ballasted**
+**4 symbols · 0–75% adaptive gross · 5 NYSE sessions · 20–35 fills target · cash-ballasted**
 
 Meridian Steady Equities is a live US equities bot for the predicted.gg
 week race (`predicted-stocks-week-01`, five NYSE sessions from 2026-12-23
@@ -15,21 +15,21 @@ built to bank five small positive days rather than chase one big move.
 
 ## How it trades
 
-- **Universe**: SPY (40% of gross, 12% equity cap), QQQ (32%, 10% cap),
-  AAPL and MSFT (14% each, 6% cap), confirmed tradable and shortable via
+- **Universe**: SPY (40% of gross, 30% equity cap), QQQ (32%, 25% cap),
+  AAPL and MSFT (14% each, 12% cap), confirmed tradable and shortable via
   the venue instruments endpoint before any order. No high-volatility
   single names, no earnings lottery tickets.
-- **Trend-sized gross**: the index decides exposure — 32% on a strong
+- **Trend-sized gross**: the index decides exposure — 75% on a strong
   up day (above prior close, 5-day above 20-day, intraday trend intact),
-  27% on a plain up day, 13% when weak, 5% soft-down, and a capped 10%
+  55% on a plain up day, 13% when weak, 5% soft-down, and a capped 10%
   short basket only on a clear down day with shorting confirmed.
   The first 20 minutes after the open are skipped.
-- **Profit ratchet, loss budget**: cumulative +0.4% trims gross to 20%,
-  +0.8% trims to 12% to lock the par floor; a -0.35% day halves size and
+- **Profit ratchet, loss budget**: cumulative +0.4% trims gross to 35%,
+  +0.8% trims to 20% to lock the par floor; a -0.35% day halves size and
   cumulative -0.6% caps gross at 10%. No doubling down to win it back.
 - **Low turnover**: core positions are held across sessions and only
   rebalanced outside a wide band; whole-week traded notional is budgeted
-  at 1.2x starting equity. The first order is a $1,800 SPY probe whose
+  at 2.0x starting equity. The first order is a $1,800 SPY probe whose
   fill measures the venue fee rate, and the rebalance band widens when
   fees are real.
 - **Calendar**: exposure is cut to at most 15% before the early close on
